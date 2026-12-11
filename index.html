@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Call a Cooperadores — Serviços</title>
+<meta name="claude:search" content="Formulário em vários passos para cooperadores indicarem competências e disponibilidade para dois projetos de serviços: reparações ao domicílio e um balcão de apoio. Tem uma capa ilustrada com raízes, barra de progresso e listas de áreas com botões Sei e Quero. Parecido com um questionário ou candidatura online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ee,#0f1a14);--card:light-dark(#ffffff,#16241c);--ink:light-dark(#14231a,#e9efe9);--mut:light-dark(#566459,#9fb0a4);
+--green:light-dark(#1f4d33,#2f6b48);--deep:#143323;--acc:#f2b632;--line:light-dark(#dfe3da,#2a3b31);--soft:light-dark(#eef2ea,#1c2e23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+.hero{background:var(--deep);color:#eef4ee;position:relative;overflow:hidden}
+.hero .in{max-width:1080px;margin:auto;padding:48px 20px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,5.5vw,52px)}
+.hero h1 span{display:block;color:var(--acc)}
+.hero p{max-width:60ch;color:#c9d8cc;margin:16px 0 0}
+.tag{display:inline-block;font-size:14px;color:#c9d8cc;margin-bottom:14px}
+.hero svg{width:100%;height:auto;display:block}
+.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:24px}
+.proj{background:rgba(255,255,255,.06);border-radius:14px;padding:16px 18px}
+.proj b{font-family:"Familjen Grotesk";font-size:19px;color:#fff}
+.proj p{margin:6px 0 0;font-size:15px}
+.note{margin-top:18px;font-size:15px;color:#fff}
+.note strong{color:var(--acc)}
+main{max-width:820px;margin:auto;padding:0 16px 64px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.steps{display:flex;gap:6px}
+.steps button{flex:1;height:8px;border:0;border-radius:4px;background:var(--line);padding:0;cursor:pointer}
+.steps button.done{background:var(--green)}.steps button.on{background:var(--acc)}
+.steplbl{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:8px}
+section.pg{display:none;padding-top:28px}section.pg.on{display:block}
+section.pg>h2{font-size:clamp(28px,4vw,38px)}
+section.pg>.lead{color:var(--mut);margin:8px 0 22px;max-width:65ch}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;margin-bottom:14px}
+.q>label,.q>.lab{display:block;font-weight:600;margin-bottom:4px}
+fieldset.q{min-inline-size:0}fieldset.q legend{float:left;width:100%;padding:0}fieldset.q legend+*{clear:both}
+.q .help{font-size:14px;color:var(--mut);margin:0 0 10px}
+.req{color:#c2410c;margin-left:4px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:6px}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.opt input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px;cursor:pointer}
+.opt input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.mx{margin-top:8px;border-top:1px solid var(--line)}
+.mx .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mx .row small{display:block;color:var(--mut);font-size:13px}
+.mx .tg{display:flex;gap:6px}
+.mx .opt span{min-height:40px;padding:8px 14px}
+.mx .head{display:flex;justify-content:flex-end;gap:6px;font-size:13px;color:var(--mut);padding:8px 0 0}
+.cond{display:none}.cond.show{display:block}
+.err{color:#c2410c;font-size:14px;margin-top:8px;display:none}
+.q.bad{border-color:#c2410c}.q.bad .err{display:block}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{font:600 16px Inter,sans-serif;min-height:48px;padding:12px 24px;border-radius:999px;border:1.5px solid var(--green);background:transparent;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--green);color:#fff;margin-left:auto}
+.btn.send{background:var(--acc);border-color:var(--acc);color:#1b1b0f}
+.btn[disabled]{opacity:.6;cursor:wait}
+.done-box{display:none;text-align:center;padding:56px 18px}
+.done-box.on{display:block}
+.done-box h2{font-size:clamp(30px,4vw,42px);margin:18px 0 10px}
+.done-box p{color:var(--mut);max-width:52ch;margin:0 auto 10px}
+.demo{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:14px;margin-top:20px}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:0 16px 40px}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);padding-top:32px}.hero svg{max-width:340px;margin:auto}.mx .row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){section.pg.on{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div>
+  <span class="tag">Rizoma Cooperativa Integral · Secção de Serviços</span>
+  <h1>Open Call a Cooperadores <span>O que sabes fazer?</span></h1>
+  <p>A Secção de Serviços está a preparar dois novos projetos e precisa de saber o que os seus cooperadores sabem e querem fazer. As respostas vão definir a lista final de serviços, os preços e a capacidade de arranque de cada projeto.</p>
+  <p class="note"><strong>Interessares-te não é comprometeres-te.</strong> As respostas servem para mapear competências e disponibilidade; a integração em cada projeto será depois combinada com a coordenação.</p>
+ </div>
+ <svg viewBox="0 0 400 340" aria-hidden="true">
+  <g fill="none" stroke-linecap="round">
+   <path d="M200 40 C200 120 150 150 110 210 S60 300 40 330" stroke="#3f7a57" stroke-width="7"/>
+   <path d="M200 40 C205 130 250 160 290 220 S350 290 370 330" stroke="#3f7a57" stroke-width="7"/>
+   <path d="M200 40 C198 140 200 220 196 330" stroke="#f2b632" stroke-width="7"/>
+   <path d="M150 150 C120 160 90 150 60 120" stroke="#3f7a57" stroke-width="4"/>
+   <path d="M260 160 C300 170 330 150 355 115" stroke="#3f7a57" stroke-width="4"/>
+   <path d="M198 230 C170 250 150 270 140 300" stroke="#f2b632" stroke-width="4"/>
+   <path d="M200 250 C230 265 250 285 262 315" stroke="#f2b632" stroke-width="4"/>
+   <path d="M110 210 C140 230 160 240 198 232" stroke="#2a5a3f" stroke-width="3"/>
+   <path d="M290 220 C260 240 240 245 200 250" stroke="#2a5a3f" stroke-width="3"/>
+  </g>
+  <path d="M10 40 H390" stroke="#f2b632" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <g fill="#f2b632"><circle cx="60" cy="120" r="9"/><circle cx="355" cy="115" r="9"/><circle cx="140" cy="300" r="9"/><circle cx="262" cy="315" r="9"/><circle cx="200" cy="40" r="12"/></g>
+  <g fill="#eef4ee"><circle cx="40" cy="330" r="7"/><circle cx="370" cy="330" r="7"/><circle cx="196" cy="330" r="7"/><circle cx="110" cy="210" r="6"/><circle cx="290" cy="220" r="6"/></g>
+  <g font-family="Inter,sans-serif" font-size="13" fill="#c9d8cc">
+   <text x="74" y="112">eletricidade</text><text x="268" y="104">documentação</text><text x="20" y="200">pintura</text><text x="300" y="214">seguros</text><text x="152" y="318" text-anchor="end">carpintaria</text><text x="274" y="306">saúde</text>
+  </g>
+ </svg>
+</div>
+<div class="in" style="padding-top:0;display:block">
+ <div class="projs">
+  <div class="proj"><b>Rizoma HandyPerson</b><p>Reparação e manutenção de casas e edifícios num raio de 25 km de Lisboa: eletricidade, canalização, pintura, estuque, carpintaria, restauros, restauro de obras de arte, infiltrações e humidade, montagens e estores. Cobrança à hora com preços públicos, materiais ao preço de custo e folha de obra assinada pelo cliente.</p></div>
+  <div class="proj"><b>Balcão Rizoma</b><p>Balcão de apoio pago para tratar de documentação, imóveis, arquitetura, finanças, seguros, saúde, arrendamento e integração, incluindo acompanhamento reforçado a quem chega a Portugal.</p></div>
+ </div>
+</div>
+</header>
+
+<main>
+ <div class="bar" id="bar"><div class="steps" id="steps"></div><div class="steplbl"><span id="stepname"></span><span id="stepnum"></span></div></div>
+ <form id="f" novalidate></form>
+ <div class="done-box" id="done">
+  <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="42" fill="#1f4d33"/><path d="M26 45l12 12 24-26" fill="none" stroke="#f2b632" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>Obrigada/o!</h2>
+  <p>As tuas respostas vão ser tratadas pela coordenação da Secção de Serviços.</p>
+  <p id="donenote"></p>
+ </div>
+</main>
+<footer>Rizoma Cooperativa Integral · Lisboa</footer>
+
+<script>
+{
+// Liga ao Google Form: põe LIVE = true para enviar as respostas a sério.
+const LIVE = true;
+const ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSdt4JrE9OMOoEjhUC8YnRJTjgQ6CjLqZ4TOUWziw2AKZj4a9g/formResponse";
+
+const HP = ["Eletricidade","Canalização","Pintura, estucagem e acabamentos","Carpintaria","Restauros (caixilharia, soalho, estuques decorativos)","Restauro de obras de arte (exige conservador-restaurador qualificado)","Infiltrações e humidade (telhados, terraços, impermeabilização)","Montagens e instalações (móveis, quadros, prateleiras, cortinas)","Portas, janelas e fechaduras","Estores (fitas, lâminas, caixas, motores)","Isolamento (calafetagem, correções térmicas)","Manutenção preventiva (visita anual de verificação)","Arquitetura / engenharia (exige inscrição na Ordem e seguro RC)"];
+const BA = ["Documentação (Cartão de Cidadão, NIF, NISS, SNS, AIMA, carta de condução, reconhecimento de diplomas)","Apoio à compra e legalização de imóveis","Arquitetura e obras (projetos, licenciamento, remodelações)","Finanças, contabilidade e banca (recibos verdes, IVA, IRS, contabilidade, crédito)","Seguros (saúde, habitação, automóvel, RC profissional; comparação e sinistros)","Saúde (inscrição no SNS, marcação de consultas e exames, orientação, acompanhamento)","Arrendamento (revisão de contratos, registo nas Finanças)","Instalação e integração (escolas e creches, água/luz/internet, aulas de português, traduções, orientação na cidade)"];
+const SNA = ["Sim","Não","Não se aplica"];
+
+// t: text, tel, area, email, radio, check, matrix
+const PAGES = [
+ {h:"Dados do cooperador", short:"Dados", q:[
+  {t:"email",id:"emailAddress",l:"Email",req:1},
+  {t:"text",id:"261390008",l:"Nome",req:1},
+  {t:"tel",id:"379077619",l:"Contacto (telefone)"},
+  {t:"text",id:"923880805",l:"Cooperador da Rizoma desde (ano)",im:"numeric"},
+  {t:"radio",id:"821923973",l:"És membro da Secção de Serviços?",req:1,o:["Sim","Não (quero inscrever-me)","Não (por agora não pretendo)"]},
+  {t:"text",id:"795022227",l:"Concelho / zona onde podes trabalhar",h:"Ex.: Lisboa, Almada, Cascais... (o HandyPerson funciona num raio de 25 km de Lisboa)"},
+  {t:"text",id:"1774278828",l:"Disponibilidade (dias / horas por semana)"},
+  {t:"text",id:"576923927",l:"Línguas que falas (para atendimento no Balcão)",h:"Ex.: português, inglês, francês..."}]},
+ {h:"Rizoma HandyPerson", short:"HandyPerson", lead:"Marca as áreas em que sabes trabalhar e as que queres fazer no projeto. Onde indicado, diz se tens a certificação ou formação exigida.", q:[
+  {t:"matrix",a:"1237242168",b:"2058890880",l:"Áreas do HandyPerson",h:"Para cada área, marca Sei (sabes trabalhar) e/ou Quero (queres trabalhar no projeto).",o:HP},
+  {t:"radio",id:"710620528",l:"Tens credenciamento DGEG para instalações elétricas?",o:SNA,when:["1237242168",0]},
+  {t:"radio",id:"439593132",l:"És conservador-restaurador qualificado?",o:SNA,when:["1237242168",5]},
+  {t:"radio",id:"267275364",l:"Estás inscrito/a na Ordem, com seguro RC profissional?",o:SNA,when:["1237242168",12]},
+  {t:"area",id:"1586948255",l:"Certificações ou formação para as áreas que marcaste (indica quais)",h:"Ex.: curso profissional de pintura, credenciamento de gás, 10 anos de experiência em carpintaria..."},
+  {t:"area",id:"925759970",l:"Experiência relevante no HandyPerson (trabalhos que já fizeste)"}]},
+ {h:"Balcão Rizoma", short:"Balcão", lead:"Marca as áreas em que sabes apoiar. Alguns atos são reservados a profissionais habilitados (advogado, solicitador, arquiteto, contabilista certificado, mediador).", q:[
+  {t:"matrix",a:"1952630989",b:"729118438",l:"Áreas do Balcão",h:"Para cada área, marca Sei (sabes apoiar) e/ou Quero (queres apoiar no projeto).",o:BA},
+  {t:"check",id:"1014646424",l:"Tens alguma destas habilitações profissionais?",h:"Estas habilitações permitem fazer atos reservados no Balcão.",o:["Advogado/a","Solicitador/a","Arquiteto/a inscrito/a na Ordem","Contabilista certificado/a","Mediador/a de seguros","Intermediário/a de crédito registado/a no Banco de Portugal","Nenhuma destas"]},
+  {t:"area",id:"2105849377",l:"Experiência relevante no Balcão"}]},
+ {h:"Outros serviços e habilidades", short:"Outros", lead:"A lista final de serviços depende das respostas a esta open call. Diz-nos o que mais sabes e gostarias de prestar.", q:[
+  {t:"area",id:"2135018911",l:"Outros serviços ou habilidades que prestas ou gostarias de prestar",h:"Descreve o serviço, a experiência que tens (anos, contexto) e se tens certificação ou formação."},
+  {t:"area",id:"472879809",l:"Em que projeto encaixaria (HandyPerson, Balcão, novo projeto)?"}]},
+ {h:"Disponibilidade e condições", short:"Condições", q:[
+  {t:"radio",id:"1392551761",l:"Tens equipamento e ferramentas próprios para a tua área?",o:["Sim","Não","Parcialmente"]},
+  {t:"radio",id:"996590012",l:"A tua situação nas Finanças e na Segurança Social está regularizada?",req:1,h:"O regulamento da secção (Art. 8.º) permite recusar técnicos com dívidas às Finanças ou à Segurança Social.",o:["Sim","Não","Em curso"]},
+  {t:"radio",id:"950491957",l:"Aceitas as regras de funcionamento dos projetos?",req:1,h:"Preços públicos, folha de obra assinada, horas honestas, rotação de gestão de pedidos.",o:["Sim","Com reservas (explico na caixa de sugestões)"]},
+  {t:"check",id:"1605906061",l:"Interessa-te participar na coordenação?",o:["HandyPerson","Balcão","Não"]}]},
+ {h:"Caixa de sugestões", short:"Sugestões", q:[
+  {t:"area",id:"497120947",l:"Ideias, dúvidas, alertas, serviços que a Rizoma devia considerar, ou qualquer coisa que queiras dizer à secção"}]}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nm=id=>id==="emailAddress"?id:"entry."+id;
+const R=q=>q.req?'<span class="req" aria-hidden="true">*</span>':'';
+const H=q=>q.h?`<p class="help">${esc(q.h)}</p>`:'';
+const opt=(type,name,v,i)=>`<label class="opt"><input type="${type}" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`;
+
+function qHTML(q,pi,qi){
+ const qid=`q${pi}_${qi}`;
+ const cond=q.when?` cond" data-when="${q.when[0]}" data-idx="${q.when[1]}`:'';
+ if(["text","tel","email","area"].includes(q.t)){
+  const inp=q.t==="area"?`<textarea id="${qid}" name="${nm(q.id)}"></textarea>`:
+   `<input id="${qid}" type="${q.t}" name="${nm(q.id)}" ${q.im?`inputmode="${q.im}"`:''} ${q.t==="email"?'autocomplete="email"':q.t==="tel"?'autocomplete="tel"':''}>`;
+  return `<div class="q${cond}" data-req="${q.req?1:''}"><label for="${qid}">${esc(q.l)}${R(q)}</label>${H(q)}${inp}<div class="err">Esta pergunta é obrigatória.</div></div>`;
+ }
+ if(q.t==="radio"||q.t==="check"){
+  return `<fieldset class="q${cond}" data-req="${q.req?1:''}" style="margin-inline:0"><legend class="lab" style="padding:0">${esc(q.l)}${R(q)}</legend>${H(q)}<div class="opts">${q.o.map((v,i)=>opt(q.t==="radio"?"radio":"checkbox",nm(q.id),v,i)).join('')}</div><div class="err">Escolhe uma opção.</div></fieldset>`;
+ }
+ if(q.t==="matrix"){
+  return `<div class="q"><span class="lab">${esc(q.l)}</span>${H(q)}<div class="mx">${q.o.map((v,i)=>{
+   const m=v.match(/^(.*?)\s*\((.*)\)$/);
+   return `<div class="row"><div>${esc(m?m[1]:v)}${m?`<small>${esc(m[2])}</small>`:''}</div><div class="tg">
+    <label class="opt"><input type="checkbox" name="entry.${q.a}" value="${esc(v)}" data-i="${i}" aria-label="Sei: ${esc(v)}"><span>Sei</span></label>
+    <label class="opt"><input type="checkbox" name="entry.${q.b}" value="${esc(v)}" aria-label="Quero: ${esc(v)}"><span>Quero</span></label></div></div>`}).join('')}</div></div>`;
+ }
+}
+
+const f=document.getElementById('f');
+f.innerHTML=PAGES.map((p,pi)=>`<section class="pg${pi?'':' on'}" data-p="${pi}"><h2>${esc(p.h)}</h2>${p.lead?`<p class="lead">${esc(p.lead)}</p>`:'<p class="lead"></p>'}
+ ${p.q.map((q,qi)=>qHTML(q,pi,qi)).join('')}
+ <div class="nav">${pi?'<button type="button" class="btn" data-go="-1">Anterior</button>':''}
+ ${pi<PAGES.length-1?'<button type="button" class="btn pri" data-go="1">Seguinte</button>':'<button type="submit" class="btn pri send" id="sendbtn">Enviar respostas</button>'}</div></section>`).join('');
+
+const steps=document.getElementById('steps');
+steps.innerHTML=PAGES.map((p,i)=>`<button type="button" data-step="${i}" aria-label="Passo ${i+1}: ${esc(p.short)}"></button>`).join('');
+let cur=0;
+const secs=[...f.querySelectorAll('section.pg')];
+
+function valid(pi){
+ let ok=true,first=null;
+ secs[pi].querySelectorAll('[data-req="1"]').forEach(q=>{
+  const ins=[...q.querySelectorAll('input,textarea')];
+  let filled=ins.some(i=>(i.type==="radio"||i.type==="checkbox")?i.checked:i.value.trim()!=="");
+  const em=q.querySelector('input[type=email]');
+  if(em&&filled&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){filled=false;q.querySelector('.err').textContent="Escreve um email válido.";}
+  q.classList.toggle('bad',!filled);
+  if(!filled){ok=false;first=first||q;}
+ });
+ if(first)first.scrollIntoView({behavior:'smooth',block:'center'});
+ return ok;
+}
+function show(i,init){
+ cur=i;secs.forEach((s,j)=>s.classList.toggle('on',j===i));
+ [...steps.children].forEach((b,j)=>{b.className=j<i?'done':j===i?'on':'';});
+ document.getElementById('stepname').textContent=PAGES[i].short;
+ document.getElementById('stepnum').textContent=`Passo ${i+1} de ${PAGES.length}`;
+ if(!init)document.getElementById('bar').scrollIntoView({behavior:'smooth'});
+}
+f.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(!g)return;
+ const d=+g.dataset.go;
+ if(d>0&&!valid(cur))return;
+ show(cur+d);
+});
+steps.addEventListener('click',e=>{
+ const b=e.target.closest('[data-step]');if(!b)return;
+ const t=+b.dataset.step;
+ if(t>cur){for(let k=cur;k<t;k++){if(!valid(k)){show(k);return;}}}
+ show(t);
+});
+f.addEventListener('input',e=>{
+ const q=e.target.closest('.q.bad');if(q)q.classList.remove('bad');
+ if(e.target.name==="entry.1237242168")syncCond();
+});
+function syncCond(){
+ f.querySelectorAll('.cond').forEach(c=>{
+  const box=f.querySelector(`input[name="entry.${c.dataset.when}"][data-i="${c.dataset.idx}"]`);
+  const on=!!(box&&box.checked);
+  c.classList.toggle('show',on);
+  if(!on)c.querySelectorAll('input').forEach(i=>i.checked=false);
+ });
+}
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!valid(cur))return;
+ const data=new URLSearchParams();
+ for(const [k,v] of new FormData(f)){if(String(v).trim()!=="")data.append(k,v);}
+ data.append('fvv','1');
+ data.append('pageHistory','0,1,2,3,4,5,6');
+ const btn=document.getElementById('sendbtn');btn.disabled=true;btn.textContent='A enviar...';
+ let note='';
+ if(LIVE){
+  try{await fetch(ACTION,{method:'POST',mode:'no-cors',body:data});}
+  catch(err){btn.disabled=false;btn.textContent='Enviar respostas';showErr(data);return;}
+ }else{
+  note='Esta é uma versão de demonstração do novo design: nenhuma resposta foi enviada.';
+ }
+ f.style.display='none';document.getElementById('bar').style.display='none';
+ document.getElementById('donenote').textContent=note;
+ document.getElementById('done').classList.add('on');
+ document.getElementById('done').scrollIntoView({behavior:'smooth'});
+});
+function showErr(data){
+ let d=document.getElementById('senderr');
+ if(!d){d=document.createElement('div');d.id='senderr';d.className='demo';secs[secs.length-1].appendChild(d);}
+ const pre=new URLSearchParams();
+ for(const [k,v] of data){if(k.startsWith('entry.'))pre.append(k,v);}
+ pre.append('usp','pp_url');
+ const url=ACTION.replace('formResponse','viewform')+'?'+pre.toString();
+ d.textContent='Não foi possível enviar daqui. As tuas respostas já ficam preenchidas no Google Forms: abre o link, confirma o email e carrega em Enviar. ';
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Abrir no Google Forms';a.style.fontWeight='600';
+ d.appendChild(a);
+}
+show(0,true);
+}
+</script>
+</body>
+</html>
