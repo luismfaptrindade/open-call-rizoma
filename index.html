@@ -113,7 +113,7 @@ footer{background:var(--teal);color:#fff;text-align:center;font-size:14px;paddin
 {
 // Liga ao Google Form: põe LIVE = true para enviar as respostas a sério.
 const LIVE = true;
-const ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSdt4JrE9OMOoEjhUC8YnRJTjgQ6CjLqZ4TOUWziw2AKZj4a9g/formResponse";
+const ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScAU9I6KtPQvoV6OToS5SkgT-aPf22bqNBIp2FwoKE8_PcSKQ/formResponse";
 
 const HP = ["Eletricidade","Canalização","Pintura, estucagem e acabamentos","Carpintaria","Restauros (caixilharia, soalho, estuques decorativos)","Restauro de obras de arte (exige conservador-restaurador qualificado)","Infiltrações e humidade (telhados, terraços, impermeabilização)","Montagens e instalações (móveis, quadros, prateleiras, cortinas)","Portas, janelas e fechaduras","Estores (fitas, lâminas, caixas, motores)","Isolamento (calafetagem, correções térmicas)","Manutenção preventiva (visita anual de verificação)","Arquitetura / engenharia (exige inscrição na Ordem e seguro RC)"];
 const BA = ["Documentação (Cartão de Cidadão, NIF, NISS, SNS, AIMA, carta de condução, reconhecimento de diplomas)","Apoio à compra e legalização de imóveis","Arquitetura e obras (projetos, licenciamento, remodelações)","Finanças, contabilidade e banca (recibos verdes, IVA, IRS, contabilidade, crédito)","Seguros (saúde, habitação, automóvel, RC profissional; comparação e sinistros)","Saúde (inscrição no SNS, marcação de consultas e exames, orientação, acompanhamento)","Arrendamento (revisão de contratos, registo nas Finanças)","Instalação e integração (escolas e creches, água/luz/internet, aulas de português, traduções, orientação na cidade)"];
@@ -123,32 +123,32 @@ const SNA = ["Sim","Não","Não se aplica"];
 const PAGES = [
  {h:"Dados do cooperador", short:"Dados", q:[
   {t:"email",id:"emailAddress",l:"Email",req:1},
-  {t:"text",id:"261390008",l:"Nome",req:1},
-  {t:"tel",id:"379077619",l:"Contacto (telefone)"},
-  {t:"text",id:"923880805",l:"Cooperador da Rizoma desde (ano)",im:"numeric"},
-  {t:"radio",id:"821923973",l:"És membro da Secção de Serviços?",req:1,o:["Sim","Não (quero inscrever-me)","Não (por agora não pretendo)"]},
-  {t:"text",id:"795022227",l:"Concelho / zona onde podes trabalhar",h:"Ex.: Lisboa, Almada, Cascais... (o HandyPerson funciona num raio de 25 km de Lisboa)"},
-  {t:"text",id:"1774278828",l:"Disponibilidade (dias / horas por semana)"},
-  {t:"text",id:"576923927",l:"Línguas que falas (para atendimento no Balcão)",h:"Ex.: português, inglês, francês..."}]},
+  {t:"text",id:"1652204811",l:"Nome",req:1},
+  {t:"tel",id:"980870788",l:"Contacto (telefone)"},
+  {t:"text",id:"204541854",l:"Cooperador da Rizoma desde (ano)",im:"numeric"},
+  {t:"radio",id:"1125329077",l:"És membro da Secção de Serviços?",req:1,o:["Sim","Não (quero inscrever-me)","Não (por agora não pretendo)"]},
+  {t:"text",id:"1827040691",l:"Concelho / zona onde podes trabalhar",h:"Ex.: Lisboa, Almada, Cascais... (o HandyPerson funciona num raio de 25 km de Lisboa)"},
+  {t:"text",id:"260738838",l:"Disponibilidade (dias / horas por semana)"},
+  {t:"text",id:"401052221",l:"Línguas que falas (para atendimento no Balcão)",h:"Ex.: português, inglês, francês..."}]},
  {h:"Rizoma HandyPerson", short:"HandyPerson", lead:"Marca as áreas em que sabes trabalhar e as que queres fazer no projeto. Onde indicado, diz se tens a certificação ou formação exigida.", q:[
-  {t:"matrix",a:"1237242168",b:"2058890880",l:"Áreas do HandyPerson",h:"Para cada área, marca Sei (sabes trabalhar) e/ou Quero (queres trabalhar no projeto).",o:HP},
-  {t:"radio",id:"710620528",l:"Tens credenciamento DGEG para instalações elétricas?",o:SNA,when:["1237242168",0]},
-  {t:"radio",id:"439593132",l:"És conservador-restaurador qualificado?",o:SNA,when:["1237242168",5]},
-  {t:"radio",id:"267275364",l:"Estás inscrito/a na Ordem, com seguro RC profissional?",o:SNA,when:["1237242168",12]},
-  {t:"area",id:"1586948255",l:"Certificações ou formação para as áreas que marcaste (indica quais)",h:"Ex.: curso profissional de pintura, credenciamento de gás, 10 anos de experiência em carpintaria..."},
-  {t:"area",id:"925759970",l:"Experiência relevante no HandyPerson (trabalhos que já fizeste)"}]},
+  {t:"matrix",a:"234873437",b:"1789549091",l:"Áreas do HandyPerson",h:"Para cada área, marca Sei (sabes trabalhar) e/ou Quero (queres trabalhar no projeto).",o:HP},
+  {t:"radio",id:"839422000",l:"Tens credenciamento DGEG para instalações elétricas?",o:SNA,when:["234873437",0]},
+  {t:"radio",id:"1287838370",l:"És conservador-restaurador qualificado?",o:SNA,when:["234873437",5]},
+  {t:"radio",id:"741721489",l:"Estás inscrito/a na Ordem, com seguro RC profissional?",o:SNA,when:["234873437",12]},
+  {t:"area",id:"1096372500",l:"Certificações ou formação para as áreas que marcaste (indica quais)",h:"Ex.: curso profissional de pintura, credenciamento de gás, 10 anos de experiência em carpintaria..."},
+  {t:"area",id:"216600336",l:"Experiência relevante no HandyPerson (trabalhos que já fizeste)"}]},
  {h:"Balcão Rizoma", short:"Balcão", lead:"Marca as áreas em que sabes apoiar. Alguns atos são reservados a profissionais habilitados (advogado, solicitador, arquiteto, contabilista certificado, mediador).", q:[
-  {t:"matrix",a:"1952630989",b:"729118438",l:"Áreas do Balcão",h:"Para cada área, marca Sei (sabes apoiar) e/ou Quero (queres apoiar no projeto).",o:BA},
-  {t:"check",id:"1014646424",l:"Tens alguma destas habilitações profissionais?",h:"Estas habilitações permitem fazer atos reservados no Balcão.",o:["Advogado/a","Solicitador/a","Arquiteto/a inscrito/a na Ordem","Contabilista certificado/a","Mediador/a de seguros","Intermediário/a de crédito registado/a no Banco de Portugal","Nenhuma destas"]},
-  {t:"area",id:"2105849377",l:"Experiência relevante no Balcão"}]},
+  {t:"matrix",a:"812294293",b:"1483044602",l:"Áreas do Balcão",h:"Para cada área, marca Sei (sabes apoiar) e/ou Quero (queres apoiar no projeto).",o:BA},
+  {t:"check",id:"1203547877",l:"Tens alguma destas habilitações profissionais?",h:"Estas habilitações permitem fazer atos reservados no Balcão.",o:["Advogado/a","Solicitador/a","Arquiteto/a inscrito/a na Ordem","Contabilista certificado/a","Mediador/a de seguros","Intermediário/a de crédito registado/a no Banco de Portugal","Nenhuma destas"]},
+  {t:"area",id:"292490274",l:"Experiência relevante no Balcão"}]},
  {h:"Outros serviços e habilidades", short:"Outros", lead:"A lista final de serviços depende das respostas a esta open call. Diz-nos o que mais sabes e gostarias de prestar.", q:[
-  {t:"area",id:"2135018911",l:"Outros serviços ou habilidades que prestas ou gostarias de prestar",h:"Descreve o serviço, a experiência que tens (anos, contexto) e se tens certificação ou formação."},
-  {t:"area",id:"472879809",l:"Em que projeto encaixaria (HandyPerson, Balcão, novo projeto)?"}]},
+  {t:"area",id:"784685692",l:"Outros serviços ou habilidades que prestas ou gostarias de prestar",h:"Descreve o serviço, a experiência que tens (anos, contexto) e se tens certificação ou formação."},
+  {t:"area",id:"475114513",l:"Em que projeto encaixaria (HandyPerson, Balcão, novo projeto)?"}]},
  {h:"Disponibilidade e condições", short:"Condições", q:[
-  {t:"radio",id:"1392551761",l:"Tens equipamento e ferramentas próprios para a tua área?",o:["Sim","Não","Parcialmente"]},
-  {t:"check",id:"1605906061",l:"Interessa-te participar na coordenação?",o:["HandyPerson","Balcão","Não"]}]},
+  {t:"radio",id:"1279113365",l:"Tens equipamento e ferramentas próprios para a tua área?",o:["Sim","Não","Parcialmente"]},
+  {t:"check",id:"1690184629",l:"Interessa-te participar na coordenação?",o:["HandyPerson","Balcão","Não"]}]},
  {h:"Caixa de sugestões", short:"Sugestões", q:[
-  {t:"area",id:"497120947",l:"Ideias, dúvidas, alertas, serviços que a Rizoma devia considerar, ou qualquer coisa que queiras dizer à secção"}]}
+  {t:"area",id:"750031292",l:"Ideias, dúvidas, alertas, serviços que a Rizoma devia considerar, ou qualquer coisa que queiras dizer à secção"}]}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -222,7 +222,7 @@ steps.addEventListener('click',e=>{
 });
 f.addEventListener('input',e=>{
  const q=e.target.closest('.q.bad');if(q)q.classList.remove('bad');
- if(e.target.name==="entry.1237242168")syncCond();
+ if(e.target.name==="entry.234873437")syncCond();
 });
 function syncCond(){
  f.querySelectorAll('.cond').forEach(c=>{
@@ -238,7 +238,7 @@ f.addEventListener('submit',async e=>{
  const data=new URLSearchParams();
  for(const [k,v] of new FormData(f)){if(String(v).trim()!=="")data.append(k,v);}
  data.append('fvv','1');
- data.append('pageHistory','0,1,2,3,4,5,6');
+ data.append('pageHistory','0');
  const btn=document.getElementById('sendbtn');btn.disabled=true;btn.textContent='A enviar...';
  let note='';
  if(LIVE){
