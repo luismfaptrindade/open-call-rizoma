@@ -191,7 +191,7 @@ steps.innerHTML=PAGES.map((p,i)=>`<button type="button" data-step="${i}" aria-la
 let cur=0;
 const secs=[...f.querySelectorAll('section.pg')];
 
-function valid(pi){
+function valid(pi,noScroll){
  let ok=true,first=null;
  secs[pi].querySelectorAll('[data-req="1"]').forEach(q=>{
   const ins=[...q.querySelectorAll('input,textarea')];
@@ -201,7 +201,7 @@ function valid(pi){
   q.classList.toggle('bad',!filled);
   if(!filled){ok=false;first=first||q;}
  });
- if(first)first.scrollIntoView({behavior:'smooth',block:'center'});
+ if(first&&!noScroll)first.scrollIntoView({behavior:'smooth',block:'center'});
  return ok;
 }
 function show(i,init){
@@ -213,15 +213,11 @@ function show(i,init){
 }
 f.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(!g)return;
- const d=+g.dataset.go;
- if(d>0&&!valid(cur))return;
- show(cur+d);
+ show(cur+(+g.dataset.go));
 });
 steps.addEventListener('click',e=>{
  const b=e.target.closest('[data-step]');if(!b)return;
- const t=+b.dataset.step;
- if(t>cur){for(let k=cur;k<t;k++){if(!valid(k)){show(k);return;}}}
- show(t);
+ show(+b.dataset.step);
 });
 f.addEventListener('input',e=>{
  const q=e.target.closest('.q.bad');if(q)q.classList.remove('bad');
@@ -237,7 +233,7 @@ function syncCond(){
 }
 f.addEventListener('submit',async e=>{
  e.preventDefault();
- if(!valid(cur))return;
+ for(let k=0;k<secs.length;k++){if(!valid(k,true)){show(k,true);setTimeout(()=>valid(k),50);return;}}
  const data=new URLSearchParams();
  for(const [k,v] of new FormData(f)){if(String(v).trim()!=="")data.append(k,v);}
  data.append('fvv','1');
