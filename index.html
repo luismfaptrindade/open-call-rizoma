@@ -144,7 +144,7 @@ const SNA = ["Sim","Não","Não se aplica"];
 const OBR={a:"234873437",b:"1789549091"}, OUT={a:"812294293",b:"1483044602"};
 const RAMOS = [
  ["Documentação",[[OUT,BA,0]]],
- ["Imóveis",[[OUT,BA,1]]],
+ ["Imóveis",[[OUT,BA,1,"Apoio à prospeção, compra, venda e legalização de terrenos e imóveis"]]],
  ["Obras, reparações e manutenção",[[OUT,BA,2,"Obras, reparações e manutenção (eletricidade, canalização, pintura, carpintaria, restauros, montagens, estores, arquitetura...)"]]],
  ["Finanças, contabilidade e banca",[[OUT,BA,3]]],
  ["Seguros",[[OUT,BA,4]]],
@@ -167,7 +167,7 @@ const PAGES = [
   {t:"radio",id:"839422000",l:"Tens credenciamento DGEG para instalações elétricas?",o:SNA,when:["234873437",0]},
   {t:"radio",id:"1287838370",l:"És conservador-restaurador qualificado?",o:SNA,when:["234873437",5]},
   {t:"radio",id:"741721489",l:"Estás inscrito/a na Ordem, com seguro RC profissional?",o:SNA,when:["234873437",12]},
-  {t:"area",id:"1096372500",l:"Certificações ou formação para os serviços que marcaste (indica quais)",h:"Ex.: curso profissional de pintura, credenciamento de gás, contabilista certificado, 10 anos de experiência em carpintaria..."}]},
+  {t:"area",id:"1096372500",l:"Se queres prestar serviços entre Rizomis: que certificações ou formação tens para esses serviços? (indica quais)",h:"Ex.: curso profissional de pintura, credenciamento de gás, contabilista certificado, 10 anos de experiência em carpintaria..."}]},
  {h:"Experiência e habilitações", short:"Experiência", q:[
   {t:"check",id:"1203547877",l:"Tens alguma destas habilitações profissionais?",h:"Estas habilitações permitem fazer atos reservados na Loja.",o:["Advogado/a","Solicitador/a","Arquiteto/a inscrito/a na Ordem","Contabilista certificado/a","Mediador/a de seguros","Intermediário/a de crédito registado/a no Banco de Portugal","Nenhuma destas"]},
   {t:"area",id:"292490274",l:"Experiência relevante (trabalhos que já fizeste)"}]},
@@ -175,7 +175,7 @@ const PAGES = [
   {t:"area",id:"784685692",l:"Outros serviços ou habilidades que prestas ou gostarias de prestar",h:"Descreve o serviço, a experiência que tens (anos, contexto) e se tens certificação ou formação."},
   {t:"area",id:"475114513",l:"Em que ramo da Loja RIZOLVE encaixaria (ou seria um ramo novo)?"}]},
  {h:"Disponibilidade e condições", short:"Condições", q:[
-  {t:"radio",id:"1279113365",l:"Tens equipamento e ferramentas próprios para o teu serviço?",o:["Sim","Não","Parcialmente"]},
+  {t:"radio",id:"1279113365",l:"Precisas de algum equipamento especial para o teu serviço?",o:["Sim","Não"]},
   {t:"check",id:"1690184629",l:"Queres ajudar na gestão da Loja?",h:"Podes participar mesmo que não prestes serviços.",o:[["Sim, na gestão da Loja (balcão de encaminhamento por áreas)","Balcão"],["Não","Não"]]}]},
  {h:"Caixa de sugestões", short:"Sugestões", q:[
   {t:"area",id:"750031292",l:"Ideias, dúvidas, alertas, serviços que a Rizoma devia considerar, ou qualquer coisa que queiras dizer à secção"}]}
