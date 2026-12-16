@@ -164,9 +164,9 @@ const PAGES = [
   {t:"radio",id:"1125329077",l:"És cooperante e membro da Secção de Serviços?",req:1,o:["Sim","Não (quero inscrever-me)","Não (por agora não pretendo)","Ainda não sou cooperante: quero ser cooperante"]},
   {t:"text",id:"260738838",l:"Disponibilidade (dias / horas por semana)"},
   {t:"text",id:"401052221",l:"Línguas que falas (para atendimento na Loja)",h:"Ex.: português, inglês, francês..."}]},
- {h:"Ramos de serviço", short:"Ramos", lead:"A Loja RIZOLVE junta todos os serviços num só sítio, organizados por ramos. Marca o que sabes fazer e o que queres fazer na Loja. Alguns atos são reservados a profissionais habilitados (advogado, solicitador, arquiteto, contabilista certificado, mediador).", q:[
-  {t:"ramos",l:"Ramos da Loja RIZOLVE",h:"Para cada serviço, marca Sei (sabes fazer) e/ou Quero (queres fazer na Loja)."},
-  {t:"check",id:"234873437",l:"Obras: em que áreas sabes trabalhar?",h:"Marca todas as que se aplicam.",o:HP,when:["812294293",2]},
+ {h:"Ramos de serviço", short:"Ramos", lead:"A Loja RIZOLVE junta todos os serviços num só sítio, organizados por ramos. Marca os serviços que queres prestar e os de que vais precisar. Alguns atos são reservados a profissionais habilitados (advogado, solicitador, arquiteto, contabilista certificado, mediador).", q:[
+  {t:"ramos",l:"Ramos da Loja RIZOLVE",h:"Para cada área, marca \"Quero prestar\" se podes fazer este serviço e/ou \"Vou precisar\" se vais precisar dele."},
+  {t:"check",id:"234873437",l:"Obras: em que áreas podes trabalhar?",h:"Marca todas as que se aplicam.",o:HP,when:["812294293",2]},
   {t:"radio",id:"839422000",l:"Tens credenciamento DGEG para instalações elétricas?",o:SNA,when:["234873437",0]},
   {t:"radio",id:"1287838370",l:"És conservador-restaurador qualificado?",o:SNA,when:["234873437",5]},
   {t:"radio",id:"741721489",l:"Estás inscrito/a na Ordem, com seguro RC profissional?",o:SNA,when:["234873437",12]},
@@ -206,8 +206,8 @@ function qHTML(q,pi,qi){
   return `<div class="q"><span class="lab">${esc(q.l)}</span>${H(q)}${RAMOS.map(([g,rows])=>`<h3 class="ramo">${esc(g)}</h3><div class="mx">${rows.map(([E,L,i,lab])=>{
    const v=L[i];const m=(lab||v).match(/^(.*?)\s*\((.*)\)$/);
    return `<div class="row"><div>${esc(m?m[1]:v)}${m?`<small>${esc(m[2])}</small>`:''}</div><div class="tg">
-    <label class="opt"><input type="checkbox" name="entry.${E.a}" value="${esc(v)}" data-i="${i}" aria-label="Sei: ${esc(v)}"><span>Sei</span></label>
-    <label class="opt"><input type="checkbox" name="entry.${E.b}" value="${esc(v)}" aria-label="Quero: ${esc(v)}"><span>Quero</span></label></div></div>`}).join('')}</div>`).join('')}</div>`;
+    <label class="opt"><input type="checkbox" name="entry.${E.a}" value="${esc(v)}" data-i="${i}" aria-label="Quero prestar: ${esc(v)}"><span>Quero prestar</span></label>
+    <label class="opt"><input type="checkbox" name="entry.${E.b}" value="${esc(v)}" aria-label="Vou precisar: ${esc(v)}"><span>Vou precisar</span></label></div></div>`}).join('')}</div>`).join('')}</div>`;
  }
 }
 
