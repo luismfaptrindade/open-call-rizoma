@@ -150,7 +150,9 @@ const RAMOS = [
  ["Seguros",[[OUT,BA,4]]],
  ["Saúde",[[OUT,BA,5]]],
  ["Arrendamento",[[OUT,BA,6]]],
- ["Instalação e integração",[[OUT,BA,7]]]
+ ["Instalação e integração",[[OUT,BA,7]]],
+ ["Tecnologia",[[OUT,["Tecnologia"],0]]],
+ ["Design",[[OUT,["Design"],0]]]
 ];
 const PAGES = [
  {h:"Os teus dados", short:"Dados", q:[
@@ -158,7 +160,7 @@ const PAGES = [
   {t:"text",id:"1652204811",l:"Nome",req:1},
   {t:"tel",id:"980870788",l:"Contacto (telefone)"},
   {t:"text",id:"204541854",l:"Cooperador da Rizoma desde (ano)",im:"numeric"},
-  {t:"radio",id:"1125329077",l:"És membro da Secção de Serviços?",req:1,o:["Sim","Não (quero inscrever-me)","Não (por agora não pretendo)"]},
+  {t:"radio",id:"1125329077",l:"És cooperante e membro da Secção de Serviços?",req:1,o:["Sim","Não (quero inscrever-me)","Não (por agora não pretendo)","Ainda não sou cooperante: quero ser cooperante"]},
   {t:"text",id:"260738838",l:"Disponibilidade (dias / horas por semana)"},
   {t:"text",id:"401052221",l:"Línguas que falas (para atendimento na Loja)",h:"Ex.: português, inglês, francês..."}]},
  {h:"Ramos de serviço", short:"Ramos", lead:"A Loja RIZOLVE junta todos os serviços num só sítio, organizados por ramos. Marca os serviços que queres prestar e os de que vais precisar. Alguns atos são reservados a profissionais habilitados (advogado, solicitador, arquiteto, contabilista certificado, mediador).", q:[
@@ -169,14 +171,16 @@ const PAGES = [
   {t:"radio",id:"741721489",l:"Estás inscrito/a na Ordem, com seguro RC profissional?",o:SNA,when:["234873437",12]},
   {t:"area",id:"1096372500",l:"Se queres prestar serviços entre Rizomis: que certificações ou formação tens para esses serviços? (indica quais)",h:"Ex.: curso profissional de pintura, credenciamento de gás, contabilista certificado, 10 anos de experiência em carpintaria..."}]},
  {h:"Experiência e habilitações", short:"Experiência", q:[
-  {t:"check",id:"1203547877",l:"Tens alguma destas habilitações profissionais?",h:"Estas habilitações permitem fazer atos reservados na Loja.",o:["Advogado/a","Solicitador/a","Arquiteto/a inscrito/a na Ordem","Contabilista certificado/a","Mediador/a de seguros","Intermediário/a de crédito registado/a no Banco de Portugal","Nenhuma destas"]},
+  {t:"check",id:"1203547877",l:"Tens alguma destas habilitações profissionais?",h:"Algumas permitem fazer atos reservados na Loja; outras dão mais confiança a quem precisa do serviço.",o:["Advogado/a ou solicitador/a","Arquiteto/a ou engenheiro/a inscrito/a na Ordem","Técnico/a credenciado/a (eletricidade, gás, canalização)","Contabilista certificado/a","Mediador/a de seguros ou intermediário/a de crédito","Mediador/a imobiliário/a (licença AMI)","Profissional de saúde (médico/a, enfermeiro/a, terapeuta...)","Designer",["Outras (especifica)","__other_option__"],"Nenhuma destas"]},
+  {t:"text",id:"1203547877.other_option_response",l:"Outras habilitações: quais?",when:["1203547877",8]},
   {t:"area",id:"292490274",l:"Experiência relevante (trabalhos que já fizeste)"}]},
  {h:"Outros serviços e habilidades", short:"Outros", lead:"A lista final de serviços depende das respostas a esta open call. Diz-nos o que mais sabes e gostarias de prestar.", q:[
   {t:"area",id:"784685692",l:"Outros serviços ou habilidades que prestas ou gostarias de prestar",h:"Descreve o serviço, a experiência que tens (anos, contexto) e se tens certificação ou formação."},
   {t:"area",id:"475114513",l:"Em que ramo da Loja RIZOLVE encaixaria (ou seria um ramo novo)?"}]},
  {h:"Disponibilidade e condições", short:"Condições", q:[
   {t:"radio",id:"1279113365",l:"Precisas de algum equipamento especial para o teu serviço?",o:["Sim","Não"]},
-  {t:"check",id:"1690184629",l:"Queres ajudar na gestão da Loja?",h:"Podes participar mesmo que não prestes serviços.",o:[["Sim, na gestão da Loja (balcão de encaminhamento por áreas)","Balcão"],["Não","Não"]]}]},
+  {t:"radio",id:"1856185932",l:"Tens espaço próprio?",o:["Sim","Não"]},
+  {t:"check",id:"1690184629",l:"Queres ajudar na gestão da Loja?",h:"Podes participar mesmo que não prestes serviços.",o:["Sim, na gestão da Loja (balcão de encaminhamento por áreas)","Não"]}]},
  {h:"Caixa de sugestões", short:"Sugestões", q:[
   {t:"area",id:"750031292",l:"Ideias, dúvidas, alertas, serviços que a Rizoma devia considerar, ou qualquer coisa que queiras dizer à secção"}]}
 ];
