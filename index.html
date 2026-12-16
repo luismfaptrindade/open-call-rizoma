@@ -22,10 +22,14 @@ h1,h2,h3{font-family:Jost,sans-serif;line-height:1.05;margin:0}
 .hero .in{max-width:1080px;margin:auto;padding:40px 20px 36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start}
 .badge{display:inline-block;background:#fff;color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(15px,2.2vw,19px);padding:8px 16px;margin:0 0 14px;line-height:1.2}
 .hero p.who{font-size:18px;margin-top:12px}
+.ways{list-style:none;counter-reset:w;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;max-width:760px}
+.ways li{counter-increment:w;background:rgba(255,255,255,.12);padding:12px 14px 14px;border-top:4px solid #fff}
+.ways li::before{content:counter(w);display:block;font-size:28px;font-weight:700;line-height:1}
+.ways b{display:block;font-size:17px;margin:4px 0 2px}.ways li>span{font-size:15px;opacity:.95}
 .props{font-size:15px;font-weight:600;opacity:.95}
 .chips span.new{background:var(--teal);color:#fff}
 .kick{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
-.hero h1{font-size:clamp(40px,7vw,64px);font-weight:600;text-transform:uppercase;letter-spacing:.01em}
+.hero h1{font-size:clamp(34px,5.6vw,56px);font-weight:600;text-transform:uppercase;letter-spacing:.01em}
 .hero .sub{font-size:20px;font-weight:500;margin:14px 0 0}
 .hero p{max-width:62ch;margin:14px 0 0}
 .logo{width:clamp(120px,16vw,180px);height:auto;display:block}
@@ -92,10 +96,15 @@ footer{background:var(--teal);color:#fff;text-align:center;font-size:14px;paddin
  <div>
   <p class="badge">Open call para todos os cooperantes</p>
   <p class="kick">Secção de Serviços · Loja RIZOLVE</p>
-  <h1>O que sabes fazer?</h1>
+  <h1>Queres prestar serviços entre Rizomis?</h1>
   <p class="sub">Ajuda-nos a fazer crescer a <span class="nw">Loja RIZOLVE</span>.</p>
   <p>Um só sítio, organizado por áreas: a forma mais fácil de prestares serviços entre Rizomis e de angariar novos cooperantes. Os serviços ficam dentro da Rizoma, e só tens de contribuir com 8% (valor mínimo). Já temos uma lista de serviços, mas está aberta a crescer.</p>
-  <p class="who"><strong>Esta open call é para quem quer prestar serviços e também para quem quer ajudar na gestão da Loja.</strong></p>
+  <p class="who"><strong>Há três formas de participar:</strong></p>
+  <ol class="ways">
+   <li><b>Prestar serviços</b><span>Ofereces os teus serviços a outros Rizomis, na tua área.</span></li>
+   <li><b>Gestão da <span class="nw">Loja RIZOLVE</span></b><span>Ajudas no balcão de encaminhamento por áreas.</span></li>
+   <li><b>Coordenação do projeto <span class="nw">Loja RIZOLVE</span> (LR)</b><span>Participas na coordenação do projeto.</span></li>
+  </ol>
   <p class="props">Proponentes: Luís Trindade e Sónia Queiroga</p>
   <p class="note"><strong>Interessares-te não é comprometeres-te.</strong> As respostas servem para mapear competências e disponibilidade; a integração em cada ramo será depois combinada com a coordenação.</p>
  </div>
@@ -169,7 +178,7 @@ const PAGES = [
   {t:"area",id:"475114513",l:"Em que ramo da Loja RIZOLVE encaixaria (ou seria um ramo novo)?"}]},
  {h:"Disponibilidade e condições", short:"Condições", q:[
   {t:"radio",id:"1279113365",l:"Tens equipamento e ferramentas próprios para o teu serviço?",o:["Sim","Não","Parcialmente"]},
-  {t:"check",id:"1690184629",l:"Queres ajudar na gestão e coordenação da Loja?",h:"Podes participar na gestão mesmo que não prestes serviços.",o:[["Sim, no ramo de obras e reparações","HandyPerson"],["Sim, nos outros ramos","Balcão"],["Não","Não"]]}]},
+  {t:"check",id:"1690184629",l:"Queres ajudar na gestão ou na coordenação da Loja?",h:"Podes participar mesmo que não prestes serviços.",o:[["Sim, no ramo de obras e reparações","HandyPerson"],["Sim, nos outros ramos","Balcão"],["Não","Não"]]}]},
  {h:"Caixa de sugestões", short:"Sugestões", q:[
   {t:"area",id:"750031292",l:"Ideias, dúvidas, alertas, serviços que a Rizoma devia considerar, ou qualquer coisa que queiras dizer à secção"}]}
 ];
