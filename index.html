@@ -145,7 +145,7 @@ const OBR={a:"234873437",b:"1789549091"}, OUT={a:"812294293",b:"1483044602"};
 const RAMOS = [
  ["Documentação",[[OUT,BA,0]]],
  ["Imóveis",[[OUT,BA,1]]],
- ["Obras, reparações e manutenção",[[OUT,BA,2],...HP.map((v,i)=>[OBR,HP,i])]],
+ ["Obras, reparações e manutenção",[[OUT,BA,2,"Obras, reparações e manutenção (eletricidade, canalização, pintura, carpintaria, restauros, montagens, estores, arquitetura...)"]]],
  ["Finanças, contabilidade e banca",[[OUT,BA,3]]],
  ["Seguros",[[OUT,BA,4]]],
  ["Saúde",[[OUT,BA,5]]],
@@ -164,6 +164,7 @@ const PAGES = [
   {t:"text",id:"401052221",l:"Línguas que falas (para atendimento na Loja)",h:"Ex.: português, inglês, francês..."}]},
  {h:"Ramos de serviço", short:"Ramos", lead:"A Loja RIZOLVE junta todos os serviços num só sítio, organizados por ramos. Marca o que sabes fazer e o que queres fazer na Loja. Alguns atos são reservados a profissionais habilitados (advogado, solicitador, arquiteto, contabilista certificado, mediador).", q:[
   {t:"ramos",l:"Ramos da Loja RIZOLVE",h:"Para cada serviço, marca Sei (sabes fazer) e/ou Quero (queres fazer na Loja)."},
+  {t:"check",id:"234873437",l:"Obras: em que áreas sabes trabalhar?",h:"Marca todas as que se aplicam.",o:HP,when:["812294293",2]},
   {t:"radio",id:"839422000",l:"Tens credenciamento DGEG para instalações elétricas?",o:SNA,when:["234873437",0]},
   {t:"radio",id:"1287838370",l:"És conservador-restaurador qualificado?",o:SNA,when:["234873437",5]},
   {t:"radio",id:"741721489",l:"Estás inscrito/a na Ordem, com seguro RC profissional?",o:SNA,when:["234873437",12]},
@@ -186,7 +187,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const nm=id=>id==="emailAddress"?id:"entry."+id;
 const R=q=>q.req?'<span class="req" aria-hidden="true">*</span>':'';
 const H=q=>q.h?`<p class="help">${esc(q.h)}</p>`:'';
-const opt=(type,name,v,i)=>{const [lb,val]=Array.isArray(v)?v:[v,v];return `<label class="opt"><input type="${type}" name="${name}" value="${esc(val)}"><span>${esc(lb)}</span></label>`};
+const opt=(type,name,v,i)=>{const [lb,val]=Array.isArray(v)?v:[v,v];return `<label class="opt"><input type="${type}" name="${name}" value="${esc(val)}" data-i="${i}"><span>${esc(lb)}</span></label>`};
 
 function qHTML(q,pi,qi){
  const qid=`q${pi}_${qi}`;
@@ -200,8 +201,8 @@ function qHTML(q,pi,qi){
   return `<fieldset class="q${cond}" data-req="${q.req?1:''}" style="margin-inline:0"><legend class="lab" style="padding:0">${esc(q.l)}${R(q)}</legend>${H(q)}<div class="opts">${q.o.map((v,i)=>opt(q.t==="radio"?"radio":"checkbox",nm(q.id),v,i)).join('')}</div><div class="err">Escolhe uma opção.</div></fieldset>`;
  }
  if(q.t==="ramos"){
-  return `<div class="q"><span class="lab">${esc(q.l)}</span>${H(q)}${RAMOS.map(([g,rows])=>`<h3 class="ramo">${esc(g)}</h3><div class="mx">${rows.map(([E,L,i])=>{
-   const v=L[i];const m=v.match(/^(.*?)\s*\((.*)\)$/);
+  return `<div class="q"><span class="lab">${esc(q.l)}</span>${H(q)}${RAMOS.map(([g,rows])=>`<h3 class="ramo">${esc(g)}</h3><div class="mx">${rows.map(([E,L,i,lab])=>{
+   const v=L[i];const m=(lab||v).match(/^(.*?)\s*\((.*)\)$/);
    return `<div class="row"><div>${esc(m?m[1]:v)}${m?`<small>${esc(m[2])}</small>`:''}</div><div class="tg">
     <label class="opt"><input type="checkbox" name="entry.${E.a}" value="${esc(v)}" data-i="${i}" aria-label="Sei: ${esc(v)}"><span>Sei</span></label>
     <label class="opt"><input type="checkbox" name="entry.${E.b}" value="${esc(v)}" aria-label="Quero: ${esc(v)}"><span>Quero</span></label></div></div>`}).join('')}</div>`).join('')}</div>`;
@@ -249,7 +250,7 @@ steps.addEventListener('click',e=>{
 });
 f.addEventListener('input',e=>{
  const q=e.target.closest('.q.bad');if(q)q.classList.remove('bad');
- if(e.target.name==="entry.234873437")syncCond();
+ syncCond();syncCond();
 });
 function syncCond(){
  f.querySelectorAll('.cond').forEach(c=>{
