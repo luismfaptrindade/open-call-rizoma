@@ -74,6 +74,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,.opt input:focus
 .mx .row small{display:block;color:var(--mut);font-size:13px}
 .mx .tg{display:flex;gap:6px}
 .mx .opt span{min-height:40px;padding:8px 14px}
+.ass{border:0;margin:0;padding:0 0 16px;border-bottom:1px solid var(--line)}.ass legend{font-weight:600;padding:12px 0 0}.ass legend+.opts{margin-top:4px}.ass.bad .err{display:block}.ass[hidden]{display:none}
 .cond{display:none}.cond.show{display:block}
 .err{color:var(--red);font-size:14px;margin-top:8px;display:none}
 .q.bad{border-color:var(--red)}.q.bad .err{display:block}
@@ -158,6 +159,21 @@ const RAMOS = [
  ["Tecnologia",[[OUT,["Tecnologia"],0,"Tecnologia e informática (reparação e manutenção de computadores, apoio informático, Google Workspace, backups, formulários, redes Wi-Fi e impressoras, ajuda a quem é menos digital)"]]],
  ["Design e comunicação visual, 3D",[[OUT,["Design"],0,"Design e comunicação visual, 3D (logótipos, cartazes e redes sociais · paginação de livros, CV e portfólios · websites e apps (Figma) · 3D de espaços e objetos)"]]]
 ];
+// Assuntos de cada área, pela ordem de RAMOS. Aparecem quando alguém marca "Vou precisar".
+// O Google Form não tem esta pergunta: ao enviar, vão escritos no início da caixa de texto livre (LIVRE).
+const LIVRE = "entry.750031292";
+const ASSUNTOS = [
+ ["Cartão de Cidadão", "NIF", "NISS", "Número de utente (SNS)", "AIMA", "Carta de condução", "Reconhecimento de diplomas"],
+ ["Legalização de casas e obras", "Licenças na Câmara", "Certidões e registos", "Certificado energético", "Apoios à reabilitação"],
+ ["Eletricidade", "Canalização", "Pintura e acabamentos", "Carpintaria", "Restauros", "Infiltrações e humidade", "Montagens e instalações", "Portas, janelas e fechaduras", "Estores", "Isolamento", "Manutenção preventiva", "Arquitetura e engenharia"],
+ ["Recibos verdes", "Faturação online", "IVA", "IRS", "Contabilidade", "Crédito"],
+ ["Seguro de saúde", "Seguro de habitação", "Seguro automóvel", "Responsabilidade civil profissional", "Comparar seguros", "Sinistros"],
+ ["Inscrição no SNS", "Marcação de consultas e exames", "Orientação", "Acompanhamento"],
+ ["Revisão de contratos", "Registo nas Finanças", "Recibos"],
+ ["Escolas e creches", "Água, luz e internet", "Aulas de português", "Traduções", "Orientação na cidade"],
+ ["Reparação de computadores", "Apoio informático", "Google Workspace", "Backups", "Formulários", "Wi-Fi e impressoras", "Ajuda a quem é menos digital"],
+ ["Logótipos", "Cartazes e redes sociais", "Livros, CV e portfólios", "Websites e apps", "3D de espaços e objetos"]
+].map(l=>[...l,"Outro","Ainda não sei"]);
 const PAGES = [
  {h:"Os teus dados", short:"Dados", q:[
   {t:"email",id:"emailAddress",l:"Email",req:1},
@@ -166,8 +182,8 @@ const PAGES = [
   {t:"radio",id:"1125329077",l:"Qual é a tua ligação à Rizoma?",req:1,o:[["Sou cooperante e já estou na Secção de Serviços","Sim"],["Sou cooperante e quero entrar na Secção de Serviços","Não (quero inscrever-me)"],["Sou cooperante, mas por agora não quero entrar na Secção","Não (por agora não pretendo)"],["Ainda não sou cooperante: quero ser","Ainda não sou cooperante: quero ser cooperante"]]},
   {t:"check",id:"x_part",l:"Como queres participar na Loja RIZOLVE?",req:1,h:"Podes marcar as duas.",o:["Quero prestar serviços","Quero ajudar na gestão da Loja (balcão de encaminhamento por áreas)"]},
   {t:"text",id:"260738838",l:"Disponibilidade (dias / horas por semana)",h:"Uma ideia aproximada chega."}]},
- {h:"Serviços", short:"Serviços", lead:"A Loja RIZOLVE junta todos os serviços num só sítio, organizados por áreas. Em cada área, marca \"Quero prestar\" se podes fazer esse serviço e \"Vou precisar\" se achas que vais precisar dele. Também nos ajuda saber o que vais precisar, mesmo que não prestes serviços.", q:[
-  {t:"ramos",l:"Áreas da Loja RIZOLVE"},
+ {h:"Serviços", short:"Serviços", lead:"A Loja RIZOLVE junta todos os serviços num só sítio, organizados por áreas. Em cada área, marca \"Quero prestar\" se podes fazer esse serviço e \"Vou precisar\" se achas que vais precisar dele. Se vais precisar, escolhe também o assunto. Também nos ajuda saber o que vais precisar, mesmo que não prestes serviços.", q:[
+  {t:"ramos",l:"Em que área?"},
   {t:"area",id:"750031292",l:"Falta algum serviço? Tens ideias ou dúvidas?",h:"Opcional. Escreve o que quiseres dizer à Secção de Serviços."}]}
 
 ];
@@ -190,11 +206,11 @@ function qHTML(q,pi,qi){
   return `<fieldset class="q${cond}" data-req="${q.req?1:''}" style="margin-inline:0"><legend class="lab" style="padding:0">${esc(q.l)}${R(q)}</legend>${H(q)}<div class="opts">${q.o.map((v,i)=>opt(q.t==="radio"?"radio":"checkbox",nm(q.id),v,i)).join('')}</div><div class="err">Escolhe uma opção.</div></fieldset>`;
  }
  if(q.t==="ramos"){
-  return `<div class="q"><span class="lab">${esc(q.l)}</span>${H(q)}${RAMOS.map(([g,rows])=>`<h3 class="ramo">${esc(g)}</h3><div class="mx">${rows.map(([E,L,i,lab])=>{
+  return `<div class="q"><span class="lab">${esc(q.l)}</span>${H(q)}${RAMOS.map(([g,rows],ri)=>`<h3 class="ramo">${esc(g)}</h3><div class="mx">${rows.map(([E,L,i,lab])=>{
    const v=L[i];const m=(lab||v).match(/^(.*?)\s*\((.*)\)$/);
    return `<div class="row"><div>${esc(m?m[1]:v)}${m?`<small>${esc(m[2])}</small>`:''}</div><div class="tg">
     <label class="opt"><input type="checkbox" name="entry.${E.a}" value="${esc(v)}" data-i="${i}" aria-label="Quero prestar: ${esc(v)}"><span>Quero prestar</span></label>
-    <label class="opt"><input type="checkbox" name="entry.${E.b}" value="${esc(v)}" aria-label="Vou precisar: ${esc(v)}"><span>Vou precisar</span></label></div></div>`}).join('')}</div>`).join('')}</div>`;
+    <label class="opt"><input type="checkbox" name="entry.${E.b}" value="${esc(v)}" aria-label="Vou precisar: ${esc(v)}"><span>Vou precisar</span></label></div></div>`}).join('')}<fieldset class="ass" data-ramo="${ri}" hidden><legend>Qual é o assunto?</legend><div class="opts">${ASSUNTOS[ri].map((v,i)=>opt("checkbox","assunto_"+ri,v,i)).join('')}</div><div class="err">Escolhe pelo menos um assunto.</div></fieldset></div>`).join('')}</div>`;
  }
 }
 
@@ -219,6 +235,11 @@ function valid(pi,noScroll){
   q.classList.toggle('bad',!filled);
   if(!filled){ok=false;first=first||q;}
  });
+ secs[pi].querySelectorAll('.ass:not([hidden])').forEach(a=>{
+  const falta=!a.querySelector('input:checked');
+  a.classList.toggle('bad',falta);
+  if(falta){ok=false;first=first||a;}
+ });
  if(first&&!noScroll)first.scrollIntoView({behavior:'smooth',block:'center'});
  return ok;
 }
@@ -239,8 +260,19 @@ steps.addEventListener('click',e=>{
 });
 f.addEventListener('input',e=>{
  const q=e.target.closest('.q.bad');if(q)q.classList.remove('bad');
- syncCond();syncCond();
+ const a=e.target.closest('.ass.bad');if(a)a.classList.remove('bad');
+ syncCond();syncCond();syncAssuntos();
 });
+function syncAssuntos(){
+ f.querySelectorAll('.ass').forEach(a=>{
+  const on=a.parentElement.querySelector(`input[name="entry.${OUT.b}"]`).checked;
+  a.hidden=!on;
+  if(!on){a.classList.remove('bad');a.querySelectorAll('input').forEach(i=>i.checked=false);}
+ });
+}
+function textoAssuntos(){
+ return [...f.querySelectorAll('.ass:not([hidden])')].map(a=>"- "+RAMOS[a.dataset.ramo][0]+": "+[...a.querySelectorAll('input:checked')].map(i=>i.value).join(", ")).join("\n");
+}
 function syncCond(){
  f.querySelectorAll('.cond').forEach(c=>{
   const box=f.querySelector(`input[name="entry.${c.dataset.when}"][data-i="${c.dataset.idx}"]`);
@@ -253,7 +285,9 @@ f.addEventListener('submit',async e=>{
  e.preventDefault();
  for(let k=0;k<secs.length;k++){if(!valid(k,true)){show(k,true);setTimeout(()=>valid(k),50);return;}}
  const data=new URLSearchParams();
- for(const [k,v] of new FormData(f)){if(k==="entry.x_part")continue;if(String(v).trim()!=="")data.append(k,v);}
+ for(const [k,v] of new FormData(f)){if(k==="entry.x_part"||k.startsWith("assunto_"))continue;if(String(v).trim()!=="")data.append(k,v);}
+ const ass=textoAssuntos();
+ if(ass)data.set(LIVRE,"PRECISO DE AJUDA COM:\n"+ass+(data.get(LIVRE)?"\n\nMENSAGEM:\n"+data.get(LIVRE):""));
  const gest=f.querySelector('input[name="entry.x_part"][data-i="1"]');
  data.append("entry.1690184629",gest&&gest.checked?"Sim, na gestão da Loja (balcão de encaminhamento por áreas)":"Não");
  data.append('fvv','1');
