@@ -73,7 +73,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,.opt input:focus
 .mx .row small{display:block;color:var(--mut);font-size:13px}
 .mx .tg{display:flex;gap:6px}
 .mx .opt span{min-height:40px;padding:8px 14px}
-.aq{font-size:24px;font-weight:600;color:var(--red);margin:0 0 6px}.ass{border:0;margin:0;padding:0}.ass legend{font-weight:600;padding:14px 0 0}.ass legend+.opts{margin-top:6px}.ass.bad .err{display:block}.ass[hidden]{display:none}
+.ass{border:0;margin:0;padding:0}.ass legend{font-weight:600;padding:14px 0 0}.ass legend+.opts{margin-top:6px}.ass.bad .err{display:block}.ass[hidden]{display:none}
 .cond{display:none}.cond.show{display:block}
 .err{color:var(--red);font-size:14px;margin-top:8px;display:none}
 .q.bad{border-color:var(--red)}.q.bad .err{display:block}
@@ -181,9 +181,10 @@ const PAGES = [
   {t:"radio",id:"1125329077",l:"Qual é a tua ligação à Rizoma?",req:1,o:[["Sou cooperante e já estou na Secção de Serviços","Sim"],["Sou cooperante e quero entrar na Secção de Serviços","Não (quero inscrever-me)"],["Sou cooperante, mas por agora não quero entrar na Secção","Não (por agora não pretendo)"],["Ainda não sou cooperante: quero ser","Ainda não sou cooperante: quero ser cooperante"]]},
   {t:"check",id:"x_part",l:"Como queres participar na Loja RIZOLVE?",req:1,h:"Podes marcar as duas.",o:["Quero prestar serviços","Quero ajudar na gestão da Loja (balcão de encaminhamento por áreas)"]},
   {t:"text",id:"260738838",l:"Disponibilidade (dias / horas por semana)",h:"Uma ideia aproximada chega."}]},
- {h:"Serviços", short:"Serviços", lead:"A Loja RIZOLVE junta todos os serviços num só sítio, organizados por áreas. Responde só ao que se aplica a ti: podes prestar serviços, precisar deles, ou as duas coisas.", q:[
-  {t:"areas",id:OUT.b,l:"De que serviços vais precisar?",h:"Também nos ajuda saber isto, mesmo que não prestes serviços."},
-  {t:"areas",id:OUT.a,l:"Que serviços queres prestar?",h:"Escolhe as áreas em que podes trabalhar."},
+ {h:"De que serviços vais precisar?", short:"Vou precisar", lead:"Escolhe as áreas em que achas que vais precisar de ajuda. Também nos ajuda saber isto, mesmo que não prestes serviços. Se não precisas de nada, passa à página seguinte.", q:[
+  {t:"areas",id:OUT.b}]},
+ {h:"Que serviços queres prestar?", short:"Quero prestar", lead:"Escolhe as áreas em que podes trabalhar. Se não queres prestar serviços, deixa em branco e envia as respostas.", q:[
+  {t:"areas",id:OUT.a},
   {t:"area",id:"750031292",l:"Falta algum serviço? Tens ideias ou dúvidas?",h:"Opcional. Escreve o que quiseres dizer à Secção de Serviços."}]}
 
 ];
@@ -206,7 +207,7 @@ function qHTML(q,pi,qi){
   return `<fieldset class="q${cond}" data-req="${q.req?1:''}" style="margin-inline:0"><legend class="lab" style="padding:0">${esc(q.l)}${R(q)}</legend>${H(q)}<div class="opts">${q.o.map((v,i)=>opt(q.t==="radio"?"radio":"checkbox",nm(q.id),v,i)).join('')}</div><div class="err">Escolhe uma opção.</div></fieldset>`;
  }
  if(q.t==="areas"){
-  return `<div class="q" data-areas="${q.id}"><h3 class="aq">${esc(q.l)}</h3>${H(q)}<fieldset class="ass"><legend>Em que área?</legend><div class="opts">${RAMOS.map(([g,[[,L,i]]],ri)=>opt("checkbox",nm(q.id),[g,L[i]],ri)).join('')}</div></fieldset>
+  return `<div class="q" data-areas="${q.id}"><fieldset class="ass"><legend>Em que área?</legend><div class="opts">${RAMOS.map(([g,[[,L,i]]],ri)=>opt("checkbox",nm(q.id),[g,L[i]],ri)).join('')}</div></fieldset>
    ${RAMOS.map(([g],ri)=>`<fieldset class="ass" data-ramo="${ri}" hidden><legend>${esc(g)}: qual é o assunto?</legend><div class="opts">${ASSUNTOS[ri].concat(q.id===OUT.b?["Outro","Ainda não sei"]:["Outro"]).map((v,i)=>opt("checkbox",`assunto_${q.id}_${ri}`,v,i)).join('')}</div><div class="err">Escolhe pelo menos um assunto.</div></fieldset>`).join('')}</div>`;
  }
 }
