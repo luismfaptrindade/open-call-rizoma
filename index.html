@@ -180,7 +180,7 @@ const PAGES = [
   {t:"tel",id:"980870788",l:"Contacto (telefone)"},
   {t:"radio",id:"1125329077",l:"Qual é a tua ligação à Rizoma?",req:1,o:[["Sou cooperante e já estou na Secção de Serviços","Sim"],["Sou cooperante e quero entrar na Secção de Serviços","Não (quero inscrever-me)"],["Sou cooperante, mas por agora não quero entrar na Secção","Não (por agora não pretendo)"],["Ainda não sou cooperante: quero ser","Ainda não sou cooperante: quero ser cooperante"]]},
   {t:"check",id:"x_part",l:"Como queres participar na Loja RIZOLVE?",req:1,h:"Podes marcar as duas.",o:["Quero prestar serviços","Quero ajudar na gestão da Loja (balcão de encaminhamento por áreas)"]},
-  {t:"text",id:"260738838",l:"Disponibilidade (dias / horas por semana)",h:"Uma ideia aproximada chega."}]},
+  {t:"text",id:"260738838",l:"Disponibilidade (dias / horas por semana)",when:["x_part",1],h:"Uma ideia aproximada chega."}]},
  {h:"De que serviços vais precisar?", short:"Vou precisar", lead:"Escolhe as áreas em que achas que vais precisar de ajuda. Também nos ajuda saber isto, mesmo que não prestes serviços. Se não precisas de nada, passa à página seguinte.", q:[
   {t:"areas",id:OUT.b}]},
  {h:"Que serviços queres prestar?", short:"Quero prestar", lead:"Escolhe as áreas em que podes trabalhar. Se não queres prestar serviços, deixa em branco e envia as respostas.", q:[
