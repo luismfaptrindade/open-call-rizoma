@@ -213,7 +213,7 @@ function qHTML(q,pi,qi){
  }
  if(q.t==="areas"){
   return `<div class="q" data-areas="${q.id}"><fieldset class="ass"><legend>Em que área?</legend><div class="opts">${RAMOS.map(([g],ri)=>opt("checkbox",nm(q.id),g,ri)).join('')}</div></fieldset>
-   ${RAMOS.map(([g],ri)=>`<fieldset class="ass sub" data-ramo="${ri}" hidden><legend>${esc(g)}: qual é o assunto?</legend><div class="opts">${ASSUNTOS[ri].concat(q.id===OUT.b?["Outro","Ainda não sei"]:["Outro"]).map((v,i)=>opt("checkbox",`assunto_${q.id}_${ri}`,v,i)).join('')}</div><div class="err">Escolhe pelo menos um assunto.</div></fieldset>`).join('')}</div>`;
+   ${RAMOS.map(([g],ri)=>`<fieldset class="ass sub" data-ramo="${ri}" hidden><legend>${esc(g)}: qual é o assunto?</legend><div class="opts">${ASSUNTOS[ri].concat(q.id===OUT.b?["Outro","Não sei bem, preciso de orientação"]:["Outro"]).map((v,i)=>opt("checkbox",`assunto_${q.id}_${ri}`,v,i)).join('')}</div><div class="err">Escolhe pelo menos um assunto.</div></fieldset>`).join('')}</div>`;
  }
 }
 
