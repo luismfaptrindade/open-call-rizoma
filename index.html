@@ -147,41 +147,31 @@ const BA = ["Documentação (Cartão de Cidadão, NIF, NISS, SNS, AIMA, carta de
 const SNA = ["Sim","Não","Não se aplica"];
 
 // t: text, tel, area, email, radio, check, ramos
-// Ramos da Loja RIZOLVE: cada linha envia para a pergunta original do Google Form (a = sabe, b = quer).
+// Áreas da Loja RIZOLVE e os seus assuntos. As perguntas do Google Form (OUT) continuam com as opções antigas:
+// cada grupo de assuntos diz a opção que segue para lá. null quer dizer que o Google Form não tem essa opção.
 const OUT={a:"812294293",b:"1483044602"};
-// Áreas que o Google Form ainda não tem: seguem só no texto livre, para o Google não recusar a resposta.
-const SO_TEXTO="__so_texto__";
 const RAMOS = [
- ["Documentação",[[OUT,BA,0]]],
- ["Habitação: legalização e licenciamento",[[OUT,BA,1,"Habitação: legalização e licenciamento (legalização de casas e obras, licenças na Câmara, certidões e registos, certificado energético, apoios à reabilitação)"]]],
- ["Obras, reparações e manutenção",[[OUT,BA,2,"Obras, reparações e manutenção (eletricidade, canalização, pintura, carpintaria, restauros, montagens, estores, arquitetura...)"]]],
- ["Finanças, contabilidade e banca",[[OUT,BA,3,"Finanças, contabilidade e banca (recibos verdes, faturação online, IVA, IRS, contabilidade, crédito)"]]],
- ["Seguros",[[OUT,BA,4]]],
- ["Saúde",[[OUT,BA,5]]],
- ["Arrendamento",[[OUT,BA,6,"Arrendamento (revisão de contratos, registo nas Finanças, recibos)"]]],
- ["Instalação e integração",[[OUT,BA,7]]],
- ["Tecnologia e informática",[[OUT,["Tecnologia"],0,"Tecnologia e informática (reparação e manutenção de computadores, apoio informático, Google Workspace, backups, formulários, redes Wi-Fi e impressoras, ajuda a quem é menos digital)"]]],
- ["Design e comunicação visual, 3D",[[OUT,["Design"],0,"Design e comunicação visual, 3D (logótipos, cartazes e redes sociais · paginação de livros, CV e portfólios · websites e apps (Figma) · 3D de espaços e objetos)"]]],
- ["Fotografia",[[OUT,[SO_TEXTO],0]]],
- ["Aulas e formação",[[OUT,[SO_TEXTO],0]]]
+ ["Documentos e integração",[[BA[0],["Cartão de Cidadão", "NIF", "NISS", "Número de utente (SNS)", "AIMA", "Carta de condução", "Reconhecimento de diplomas"]],
+   [BA[7],["Escolas e creches", "Água, luz e internet", "Traduções", "Orientação na cidade"]]]],
+ ["Habitação e arrendamento",[[BA[1],["Legalização de casas e obras", "Licenças na Câmara", "Certidões e registos", "Certificado energético", "Apoios à reabilitação"]],
+   [BA[6],["Revisão de contratos", "Registo nas Finanças", "Recibos de renda"]]]],
+ ["Obras, reparações e manutenção",[[BA[2],["Eletricidade", "Canalização", "Pintura e acabamentos", "Carpintaria", "Restauros", "Infiltrações e humidade", "Montagens e instalações", "Portas, janelas e fechaduras", "Estores", "Isolamento", "Manutenção preventiva", "Arquitetura e engenharia", "Pedidos de Informação Prévia (PIP)"]]]],
+ ["Finanças e seguros",[[BA[3],["Recibos verdes", "Faturação online", "IVA", "IRS", "Contabilidade", "Crédito"]],
+   [BA[4],["Seguro de saúde", "Seguro de habitação", "Seguro automóvel", "Responsabilidade civil profissional", "Comparar seguros", "Sinistros"]]]],
+ ["Saúde",[[BA[5],["Inscrição no SNS", "Marcação de consultas e exames", "Orientação", "Acompanhamento"]]]],
+ ["Tecnologia e informática",[["Tecnologia",["Reparação de computadores", "Apoio informático", "Google Workspace", "Backups", "Formulários", "Wi-Fi e impressoras", "Inteligência artificial (IA)", "Ajuda a quem é menos digital"]]]],
+ ["Design e fotografia",[["Design",["Logótipos", "Cartazes e redes sociais", "Livros, CV e portfólios", "Websites e apps", "3D de espaços e objetos"]],
+   [null,["Fotografia de retrato", "Fotografia editorial", "Reportagem fotográfica", "Produção fotográfica", "Fotografia de estúdio"]]]],
+ ["Aulas e formação",[[null,["Desenho e pintura", "Línguas", "Música", "Dança e teatro", "Bem-estar", "Aulas de português"]]]]
 ];
-// Assuntos de cada área, pela ordem de RAMOS. Aparecem quando alguém escolhe a área.
+const ASSUNTOS = RAMOS.map(([,g])=>[].concat(...g.map(x=>x[1])));
+const opcoesGoogle=(ri,escolhidos)=>{ // sozinhos, "Outro" e "Ainda não sei" contam para o primeiro grupo
+ const g=RAMOS[ri][1],l=g.filter(x=>x[1].some(a=>escolhidos.includes(a))).map(x=>x[0]);
+ if(!l.length&&escolhidos.length)l.push(g[0][0]);
+ return [...new Set(l)].filter(Boolean);
+};
 // O Google Form não tem esta pergunta: ao enviar, vão escritos no início da caixa de texto livre (LIVRE).
 const LIVRE = "entry.750031292";
-const ASSUNTOS = [
- ["Cartão de Cidadão", "NIF", "NISS", "Número de utente (SNS)", "AIMA", "Carta de condução", "Reconhecimento de diplomas"],
- ["Legalização de casas e obras", "Licenças na Câmara", "Certidões e registos", "Certificado energético", "Apoios à reabilitação"],
- ["Eletricidade", "Canalização", "Pintura e acabamentos", "Carpintaria", "Restauros", "Infiltrações e humidade", "Montagens e instalações", "Portas, janelas e fechaduras", "Estores", "Isolamento", "Manutenção preventiva", "Arquitetura e engenharia", "Pedidos de Informação Prévia (PIP)"],
- ["Recibos verdes", "Faturação online", "IVA", "IRS", "Contabilidade", "Crédito"],
- ["Seguro de saúde", "Seguro de habitação", "Seguro automóvel", "Responsabilidade civil profissional", "Comparar seguros", "Sinistros"],
- ["Inscrição no SNS", "Marcação de consultas e exames", "Orientação", "Acompanhamento"],
- ["Revisão de contratos", "Registo nas Finanças", "Recibos"],
- ["Escolas e creches", "Água, luz e internet", "Aulas de português", "Traduções", "Orientação na cidade"],
- ["Reparação de computadores", "Apoio informático", "Google Workspace", "Backups", "Formulários", "Wi-Fi e impressoras", "Inteligência artificial (IA)", "Ajuda a quem é menos digital"],
- ["Logótipos", "Cartazes e redes sociais", "Livros, CV e portfólios", "Websites e apps", "3D de espaços e objetos"],
- ["Retrato", "Editorial", "Reportagem", "Produção", "Estúdio"],
- ["Desenho e pintura", "Línguas", "Música", "Dança e teatro", "Bem-estar"]
-];
 const PAGES = [
  {h:"Os teus dados", short:"Dados", q:[
   {t:"email",id:"emailAddress",l:"Email",req:1},
@@ -216,7 +206,7 @@ function qHTML(q,pi,qi){
   return `<fieldset class="q${cond}" data-req="${q.req?1:''}" style="margin-inline:0"><legend class="lab" style="padding:0">${esc(q.l)}${R(q)}</legend>${H(q)}<div class="opts">${q.o.map((v,i)=>opt(q.t==="radio"?"radio":"checkbox",nm(q.id),v,i)).join('')}</div><div class="err">Escolhe uma opção.</div></fieldset>`;
  }
  if(q.t==="areas"){
-  return `<div class="q" data-areas="${q.id}"><fieldset class="ass"><legend>Em que área?</legend><div class="opts">${RAMOS.map(([g,[[,L,i]]],ri)=>opt("checkbox",nm(q.id),[g,L[i]],ri)).join('')}</div></fieldset>
+  return `<div class="q" data-areas="${q.id}"><fieldset class="ass"><legend>Em que área?</legend><div class="opts">${RAMOS.map(([g],ri)=>opt("checkbox",nm(q.id),g,ri)).join('')}</div></fieldset>
    ${RAMOS.map(([g],ri)=>`<fieldset class="ass sub" data-ramo="${ri}" hidden><legend>${esc(g)}: qual é o assunto?</legend><div class="opts">${ASSUNTOS[ri].concat(q.id===OUT.b?["Outro","Ainda não sei"]:["Outro"]).map((v,i)=>opt("checkbox",`assunto_${q.id}_${ri}`,v,i)).join('')}</div><div class="err">Escolhe pelo menos um assunto.</div></fieldset>`).join('')}</div>`;
  }
 }
@@ -309,7 +299,10 @@ f.addEventListener('submit',async e=>{
  e.preventDefault();
  for(let k=0;k<secs.length;k++){if(!valid(k,true)){show(k,true);setTimeout(()=>valid(k),50);return;}}
  const data=new URLSearchParams();
- for(const [k,v] of new FormData(f)){if(k==="entry.x_part"||k.startsWith("assunto_")||v===SO_TEXTO)continue;if(String(v).trim()!=="")data.append(k,v);}
+ for(const [k,v] of new FormData(f)){if(k==="entry.x_part"||k.startsWith("assunto_")||k==="entry."+OUT.a||k==="entry."+OUT.b)continue;if(String(v).trim()!=="")data.append(k,v);}
+ [OUT.b,OUT.a].forEach(id=>f.querySelectorAll(`[data-areas="${id}"] .ass[data-ramo]:not([hidden])`).forEach(a=>{
+  opcoesGoogle(+a.dataset.ramo,[...a.querySelectorAll('input:checked')].map(i=>i.value)).forEach(o=>data.append("entry."+id,o));
+ }));
  const ass=textoAssuntos();
  if(ass)data.set(LIVRE,ass+(data.get(LIVRE)?"\n\nMENSAGEM:\n"+data.get(LIVRE):""));
  const gest=f.querySelector('input[name="entry.x_part"]');
