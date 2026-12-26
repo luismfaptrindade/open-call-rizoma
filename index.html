@@ -124,7 +124,7 @@ section.pg[data-p="2"]>h2{color:var(--green)}
 <div class="in" style="padding-top:0;display:block">
  <div class="projs one">
   <div class="proj"><b class="nw">Loja RIZOLVE</b><p>Um só ponto de serviços, aberto a todos, com acompanhamento reforçado para quem precisa. Cada área junta os cooperantes que sabem fazer esse serviço.</p>
-   <div class="chips"><span>Documentos e integração</span><span>Habitação e arrendamento</span><span>Obras, reparações e manutenção</span><span>Finanças e seguros</span><span>Saúde</span><span>Tecnologia e informática</span><span>Design e fotografia</span><span>Aulas e formação</span></div></div>
+   <div class="chips"><span>Documentos e integração</span><span>Habitação e arrendamento</span><span>Obras, reparações e manutenção</span><span>Finanças e seguros</span><span>Saúde</span><span>Tecnologia e informática</span><span>Design e fotografia</span><span>Aulas e formação</span><span>Terra e permacultura</span></div></div>
  </div>
 </div>
 </header>
@@ -168,7 +168,8 @@ const RAMOS = [
  ["Tecnologia e informática",[["Tecnologia",["Reparação de eletrónica e computadores", "Apoio informático", "Google Workspace", "Backups", "Formulários", "Wi-Fi e impressoras", "Inteligência artificial (IA)", "Ajuda a quem é menos digital"]]]],
  ["Design e fotografia",[["Design",["Logótipos", "Cartazes e redes sociais", "Livros, CV e portfólios", "Websites e apps", "3D de espaços e objetos"]],
    [null,["Fotografia de retrato", "Fotografia editorial", "Reportagem fotográfica", "Produção fotográfica", "Fotografia de estúdio"]]]],
- ["Aulas e formação",[[null,["Desenho e pintura", "Línguas", "Música", "Dança e teatro", "Bem-estar", "Life coaching", "Formação de Recursos Humanos", "Aulas de português", "Aulas"]]]]
+ ["Aulas e formação",[[null,["Desenho e pintura", "Línguas", "Música", "Dança e teatro", "Bem-estar", "Life coaching", "Formação de Recursos Humanos", "Aulas de português", "Aulas"]]]],
+ ["Terra e permacultura",[[null,["Hortas urbanas em varandas", "Permacultura", "Jardinagem", "Compostagem", "Plantas e sementes"]]]]
 ];
 const ASSUNTOS = RAMOS.map(([,g])=>[].concat(...g.map(x=>x[1])));
 const opcoesGoogle=(ri,escolhidos)=>{ // sozinhos, "Outro" e "Ainda não sei" contam para o primeiro grupo
