@@ -92,7 +92,7 @@ footer{background:var(--teal);color:#fff;text-align:center;font-size:14px;paddin
 @media(prefers-reduced-motion:no-preference){section.pg.on{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
 .vid{margin:22px 0 18px;max-width:300px}.vid video{display:block;width:100%;aspect-ratio:9/16;background:#fbf8f3;border:4px solid #fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.22)}.vid figcaption{font-size:14px;margin-top:8px;opacity:.9}.side{display:flex;flex-direction:column;align-items:flex-end;gap:26px}.vid-d{margin:0;width:280px}.vid-m{display:none}@media(max-width:820px){.side{display:contents}.vid-d{display:none}.vid-m{display:block;max-width:none;width:78%;margin:22px auto 18px}}
 section.pg[data-p="2"]>h2{color:var(--green)}
-.ass.sub{position:relative;flex:0 0 100%;background:#dceeeb;border-radius:4px;padding:14px 16px 16px;margin:6px 0}.ass.sub::before{content:"";position:absolute;top:-9px;left:var(--seta,30px);border:solid transparent;border-width:0 10px 10px;border-bottom-color:#dceeeb}.ass.sub legend{float:left;width:100%;padding:0;margin-bottom:8px}.ass.sub .opts{clear:both}.ass.sub .opt span{background:#fff;border-color:#8dbdb8}
+.ass.sub{position:relative;flex:0 0 100%;background:#dceeeb;border-radius:4px;padding:14px 16px 16px;margin:6px 0}.ass.sub::before{content:"";position:absolute;top:-9px;left:var(--seta,30px);border:solid transparent;border-width:0 10px 10px;border-bottom-color:#dceeeb}.ass.sub legend{float:left;width:100%;padding:0;margin-bottom:8px}.ass.sub .opts{clear:both}.ass.sub .opt span{background:#fff;border-color:#8dbdb8}.ass.sub .opt input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
 </style>
 </head>
 <body>
@@ -149,6 +149,8 @@ const SNA = ["Sim","Não","Não se aplica"];
 // t: text, tel, area, email, radio, check, ramos
 // Ramos da Loja RIZOLVE: cada linha envia para a pergunta original do Google Form (a = sabe, b = quer).
 const OUT={a:"812294293",b:"1483044602"};
+// Áreas que o Google Form ainda não tem: seguem só no texto livre, para o Google não recusar a resposta.
+const SO_TEXTO="__so_texto__";
 const RAMOS = [
  ["Documentação",[[OUT,BA,0]]],
  ["Habitação: legalização e licenciamento",[[OUT,BA,1,"Habitação: legalização e licenciamento (legalização de casas e obras, licenças na Câmara, certidões e registos, certificado energético, apoios à reabilitação)"]]],
@@ -159,7 +161,8 @@ const RAMOS = [
  ["Arrendamento",[[OUT,BA,6,"Arrendamento (revisão de contratos, registo nas Finanças, recibos)"]]],
  ["Instalação e integração",[[OUT,BA,7]]],
  ["Tecnologia e informática",[[OUT,["Tecnologia"],0,"Tecnologia e informática (reparação e manutenção de computadores, apoio informático, Google Workspace, backups, formulários, redes Wi-Fi e impressoras, ajuda a quem é menos digital)"]]],
- ["Design e comunicação visual, 3D",[[OUT,["Design"],0,"Design e comunicação visual, 3D (logótipos, cartazes e redes sociais · paginação de livros, CV e portfólios · websites e apps (Figma) · 3D de espaços e objetos)"]]]
+ ["Design e comunicação visual, 3D",[[OUT,["Design"],0,"Design e comunicação visual, 3D (logótipos, cartazes e redes sociais · paginação de livros, CV e portfólios · websites e apps (Figma) · 3D de espaços e objetos)"]]],
+ ["Fotografia",[[OUT,[SO_TEXTO],0]]]
 ];
 // Assuntos de cada área, pela ordem de RAMOS. Aparecem quando alguém escolhe a área.
 // O Google Form não tem esta pergunta: ao enviar, vão escritos no início da caixa de texto livre (LIVRE).
@@ -174,7 +177,8 @@ const ASSUNTOS = [
  ["Revisão de contratos", "Registo nas Finanças", "Recibos"],
  ["Escolas e creches", "Água, luz e internet", "Aulas de português", "Traduções", "Orientação na cidade"],
  ["Reparação de computadores", "Apoio informático", "Google Workspace", "Backups", "Formulários", "Wi-Fi e impressoras", "Inteligência artificial (IA)", "Ajuda a quem é menos digital"],
- ["Logótipos", "Cartazes e redes sociais", "Livros, CV e portfólios", "Websites e apps", "3D de espaços e objetos"]
+ ["Logótipos", "Cartazes e redes sociais", "Livros, CV e portfólios", "Websites e apps", "3D de espaços e objetos"],
+ ["Retrato", "Editorial", "Reportagem", "Produção", "Estúdio"]
 ];
 const PAGES = [
  {h:"Os teus dados", short:"Dados", q:[
@@ -303,7 +307,7 @@ f.addEventListener('submit',async e=>{
  e.preventDefault();
  for(let k=0;k<secs.length;k++){if(!valid(k,true)){show(k,true);setTimeout(()=>valid(k),50);return;}}
  const data=new URLSearchParams();
- for(const [k,v] of new FormData(f)){if(k==="entry.x_part"||k.startsWith("assunto_"))continue;if(String(v).trim()!=="")data.append(k,v);}
+ for(const [k,v] of new FormData(f)){if(k==="entry.x_part"||k.startsWith("assunto_")||v===SO_TEXTO)continue;if(String(v).trim()!=="")data.append(k,v);}
  const ass=textoAssuntos();
  if(ass)data.set(LIVRE,ass+(data.get(LIVRE)?"\n\nMENSAGEM:\n"+data.get(LIVRE):""));
  const gest=f.querySelector('input[name="entry.x_part"]');
